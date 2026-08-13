@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memphis → Juban Countdown</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0b1f3a;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+.container{
+    text-align:center;
+    padding:40px;
+    border:4px solid #1e90ff;
+    border-radius:20px;
+    box-shadow:0 0 25px #1e90ff;
+    background:#122b4d;
+}
+
+h1{
+    color:#ffcc33;
+}
+
+#countdown{
+    font-size:3rem;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.route{
+    color:#1e90ff;
+    font-size:1.2rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>⏳ JUBAN ARRIVAL COUNTDOWN</h1>
+    <div id="countdown"></div>
+    <div class="route">✈️ Memphis ➜ Juban</div>
+</div>
+
+<script>
+const arrival = new Date("2026-08-14T13:30:00");
+
+function updateCountdown() {
+    const now = new Date();
+    const diff = arrival - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "ARRIVED!";
+        return;
+    }
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        `${hours}h ${minutes}m ${seconds}s`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
